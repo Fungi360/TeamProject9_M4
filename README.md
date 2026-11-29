@@ -2,6 +2,37 @@
 
 CatalogIQ helps small commercial buyers compare similar products across multiple vendor catalogs. It uses the OpenAI Agents SDK and FastMCP with an NRP-hosted `gpt-oss` model.
 
+## Final submission (CEN 4930, Dec 2026)
+
+**What CatalogIQ is:** a two-agent system that compares one product across several vendors and tells a small business owner the cheapest option, the highest-quality option, and the trade-off, with a product link and a reviews link. It gives decision support only and never places orders.
+
+**Final status**
+
+- Agents: Catalog Analyst and Procurement Reviewer on NRP `gpt-oss`, explicit JSON handoff, handoff trigger, input and output guardrails, TF-IDF knowledge layer, sequential reasoning trace.
+- Tests: 36 unit tests pass (`python -m pytest -q`).
+- Evaluation: 10/10 cases passed in all three final live runs (`eval/results*.md`). Human review rates E04 as only partly correct, and the same-model critic missed it.
+- User testing: four sessions completed (two recorded, two in person and not recorded).
+- Decision: scope down to small product makers who restock materials; free tier with affiliate links plus Pro at about $9 per seat.
+- Most important next step: add one real maker-supplies category (cotton fabric by the yard) and test it with at least three maker businesses.
+
+**Running the demo**
+
+```bash
+python app.py            # then open http://127.0.0.1:5001
+```
+
+Questions in the three sample categories work best, for example "I need Christmas lights for an outdoor storefront. Which vendor?" Response time depends on NRP load (about 15 seconds to 2.5 minutes per question in our runs).
+
+**Final deliverables in this repo**
+
+- `docs/TeamProject9_Final_Report.pdf`: final project report (M1 to final)
+- `docs/TeamProject9_Final_Deck.pdf`: final pitch deck
+- `docs/TeamProject9_Pitch_Prep.pdf`: demo plan, backup recording steps, and Q&A prep
+- `docs/arch.png`: final multi-agent architecture diagram
+- `eval/`: evaluation cases, runner, critic agent, and all result files
+
+**Team:** Avery Armand, Aiden Knutson, Jarrett Oelmann. AI coding assistance (Claude) is disclosed in commit messages.
+
 ## Problem
 
 Small commercial buyers such as restaurants, auto repair shops, and seasonal retailers spend hours comparing price, quality, material, and pack size across vendor catalogs. Existing tools often stop at price and availability. CatalogIQ separates the lowest-price option from the highest-quality option and explains material trade-offs for the buyer's decision.
